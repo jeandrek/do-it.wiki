@@ -12,10 +12,8 @@ Here is an example program, implementing pairs (aka cons cells):
   pair)
 
 ;;; Pair mutators
-(defproc set-car (pair car)
-  (set* pair car))
-(defproc set-cdr (pair car)
-  (set* (+ pair wordsize) cdr))
+(defproc set-car (pair car) (set* pair car))
+(defproc set-cdr (pair car) (set* (+ pair wordsize) cdr))
 
 ;;; Pair selectors
 (defproc car (pair) (ref pair))
