@@ -2,8 +2,13 @@ Do-it provides these built-in procedures (primitives):
 
 ## Numbers
 
-* `(< x y)`, `(= x y)`, `(> x y)` &ndash; compare two numbers `x` and `y` and return if `x` is less than `y`, equal to `y` or more than `y`, respectively.
-* `(+ x y)`, `(- x y)` &ndash; for two numbers `x` and `y`, add them or subtract `y` from `x`, respectively.
+* `(< x y)` &ndash; test if `x` is less than `y`.
+* `(= x y)` &ndash; test if `x` is equal to `y`.
+* `(> x y)` &ndash; test if `x` is more than `y`.
+* `(+ x y)` &ndash; add `x` and `y`.
+* `(- x y)` &ndash; subtract `y` from `x`.
+* `(* x y)` &ndash; multiply `x` and `y`.
+* `(/ x y)` &ndash; divide `x` by `y`.
 
 ## Characters (bytes)
 
