@@ -29,4 +29,4 @@ Do-it provides these built-in procedures (primitives):
 * `(display-line string)` &ndash; print the string `string` to standard output followed by a newline.
 * `(newline)` &ndash; print a newline to standard output.
 
-In addition to the primitives provided by do-it, you can call any C procedure from do-it (without any header files!).
+In addition to the primitives provided by do-it, you can call any C procedure from do-it (without any header files!), as long as the procedure's name is all lower case. If it isn't, you can still write a "wrapper" procedure in C. (C++ procedures must be declared as `extern "C"` to prevent name mangling.)
