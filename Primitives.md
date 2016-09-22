@@ -2,13 +2,15 @@ Do-it provides these built-in procedures (primitives):
 
 ## Numbers
 
-* `(< x y)` test if `x` is less than `y`.
-* `(= x y)` test if `x` is equal to `y`.
-* `(> x y)` test if `x` is more than `y`.
 * `(+ x y)` add `x` and `y`.
 * `(- x y)` subtract `y` from `x`.
 * `(* x y)` multiply `x` and `y`.
 * `(/ x y)` divide `x` by `y`.
+* `(< x y)` test if `x` is less than `y`.
+* `(= x y)` test if `x` is equal to `y`.
+* `(> x y)` test if `x` is more than `y`.
+* `(<= x y)` test if `x` is less than or equal to `y`.
+* `(>= x y)` test if `x` is more than or equal to `y`.
 
 ## Characters (bytes)
 
