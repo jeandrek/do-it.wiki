@@ -32,3 +32,43 @@ Then pairs can be used:
 (cdr x) ===> 1337
 (free x) ; free the memory used by the pair
 ```
+
+Here is a Scheme macro for creating data structures:
+```
+(defmacro defstruct (const . fields)
+  (define (enumerate lst)
+    (define (helper lst idx)
+      (if (null? lst)
+          '()
+          (cons idx (helper (cdr lst) (+ idx 1)))))
+    (helper lst 0))
+  (let* ((word-size 4)
+         (field-names (map car fields))
+         (field-count (length fields))
+         (field-indices (enumerate fields))
+         (getters field-names)
+         (setters (map cadr fields)))
+    `(begin
+       (defproc ,const ,field-names
+         (defvar obj (malloc (* ,word-size ,field-count)))
+         ,@(map (lambda (setter field-name)
+                  `(,setter obj ,field-name))
+                setters field-names)
+         obj)
+       ,@(map
+          (lambda (getter idx)
+            `(defproc ,getter (obj)
+               (ref (+ obj (* ,idx ,word-size)))))
+          getters field-indices)
+       ,@(map
+          (lambda (setter idx)
+            `(defproc ,setter (obj1 obj2)
+               (set* (+ obj1 (* ,idx ,word-size)) obj2)))
+          setters field-indices))))
+```
+This could be used like:
+```
+(defstruct cons
+  (car set-car)
+  (cdr set-cdr))
+```
