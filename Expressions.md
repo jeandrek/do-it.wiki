@@ -19,7 +19,7 @@ A self-evaluating expression is a constant. Currently the only self-evaluating e
 A variable reference is simply a symbol (identifier) that is the name of the variable to be referenced.
 
 ## Procedure applications
-A procedure application takes the form `(<operator> <operand> ...)`. \<operator\> is always symbol that is the name of a procedure. (Like LISP, do-it has separate namespaces for variables and procedures.) The \<operands\> can be any type of expression, and their values are passed as arguments to the procedure.
+A procedure application takes the form `(<operator> <operands>)`. \<operator\> is always symbol that is the name of a procedure. (Like LISP, do-it has separate namespaces for variables and procedures.) The \<operands\> can be any type of expression, and their values are passed as arguments to the procedure.
 
 Do-it is call-by-value, so all the arguments are evaluated, then pushed onto the stack, and then the procedure is called.
 
@@ -30,8 +30,8 @@ Most of the expression types in do-it are special forms. Special forms' "argumen
 ### `'<datum>`
 `Quote` returns \<datum\> without evaluating it. (Note that not all objects that Scheme can read are supported by do-it at runtime, currently only the same objects that are self-evaluating. Actually the only type of object in do-it is a machine word.) The second form is an abbreviation for the first form.
 
-### `(begin <expression> ...)`
-`Begin` evaluates all the \<expressions\> sequentially and returns the value of the last one.
+### `(begin <body>)`
+`Begin` evaluates all the expressions in \<body\> sequentially and returns the value of the last one.
 
 ### `(if <test> <consequent> <alternative>)`
 If \<test\> evaluates to #f or zero, then if \<alternative\> present it is evaluated, and if it is not present nothing happens. If \<test\> evaluates to #t, then \<consequent\> is evaluated.
