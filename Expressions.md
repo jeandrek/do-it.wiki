@@ -24,7 +24,7 @@ A procedure application takes the form `(<operator> <operands>)`. \<operator\> i
 Do-it is call-by-value, so all the arguments are evaluated, then pushed onto the stack, and then the procedure is called.
 
 ## Special forms
-Most of the expression types in do-it are special forms. Special forms "arguments" do not have to be expressions to be evaluated, and may be evaluated more than once.
+Most of the expression types in do-it are special forms. Special forms' "arguments" do not have to be expressions to be evaluated, and may be evaluated more than once.
 
 ### `(quote <datum>)`
 ### `'<datum>`
