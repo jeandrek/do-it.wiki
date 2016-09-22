@@ -56,6 +56,9 @@ If \<test\> evaluates to #f or zero, then if \<alternative\> present it is evalu
 ### `(call <procedure pointer> <operands>)`
 `Call` evaluates \<procedure pointer\> and \<operands\>, then applies the procedure the value of \<procedure pointer\> points to to the values of the \<operands\>.
 
+### `(defmacro <name> <parameters> <body>)`
+Define a macro named \<name\>, written in Scheme. Afterwards, when an expression like `(<name> <datum> ...)` is encountered, \<body\> is evaluated as Scheme code by the Scheme interpreter do-it is running on, with the \<parameters\> bound to the \<datums\>.
+
 ### `(defvar <name> <init>)`
 `Defvar` defines the variable \<name\>, and sets it to \<init\> if it is present.
 
