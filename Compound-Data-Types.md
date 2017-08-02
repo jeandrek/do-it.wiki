@@ -66,9 +66,20 @@ Here is a Scheme macro for creating data structures:
                (poke (+ obj1 (* ,idx ,word-size)) obj2)))
           setters field-indices))))
 ```
-This could be used like:
+The above pair structure could then be defined like this:
 ```
 (defstruct cons
   (car set-car)
   (cdr set-cdr))
+```
+and used simply like this:
+```
+(defproc write-list (list)
+  (while (> list 0)
+    (printf "%d " (car list))
+    (set list (cdr list)))
+  (newline))
+
+(write-list
+ (cons 1 (cons 2 (cons 3 (cons 4 0)))))
 ```
