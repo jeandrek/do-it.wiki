@@ -83,3 +83,4 @@ and used simply like this:
 (write-list
  (cons 1 (cons 2 (cons 3 (cons 4 0)))))
 ```
+These examples can be found in the `example` folder.
