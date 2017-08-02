@@ -16,7 +16,7 @@ A self-evaluating expression is a constant. Currently the only self-evaluating e
 * Strings of characters, e.g. `"Hello, world!"`
 
 ## Variable references
-A variable reference is simply a symbol (identifier) that is the name of the variable to be referenced.
+A variable reference is simply a symbol (identifier) that is the name of the variable to be referenced. Note: Variables in do-it only have dynamic extent.
 
 ## Procedure applications
 A procedure application takes the form `(<operator> <operands>)`. \<operator\> is a symbol that is the name of a procedure. (Like LISP, do-it has separate namespaces for variables and procedures.) The \<operands\> can be any type of expression, and their values are passed as arguments to the procedure.
@@ -60,7 +60,7 @@ If \<test\> evaluates to #f or zero, then if \<alternative\> present it is evalu
 Define a macro named \<name\>, written in Scheme. Afterwards, when an expression like `(<name> <datum> ...)` is encountered, \<body\> is evaluated as Scheme code by the Scheme interpreter do-it is running on, with the \<parameters\> bound to the \<datums\>.
 
 ### `(defvar <name> <init>)`
-`Defvar` defines the variable \<name\>, and sets it to \<init\> if it is present.
+`Defvar` defines the variable \<name\>, and sets it to \<init\> if it is present. Note: Variables in do-it only have dynamic extent.
 
 ### `(set <name> <expression>)`
 `Set` is the assignment operator. It replaces the value of the variable \<name\> with the value of \<expression\>.
