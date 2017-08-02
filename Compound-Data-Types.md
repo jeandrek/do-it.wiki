@@ -1,4 +1,4 @@
-Do-it does not have any compound data types built in. But it isn't very hard to implement some yourself, using the C library procedure `malloc`, and the do-it primitives `ref` and `set*`.
+Do-it does not have any compound data types built in. But it isn't very hard to implement some yourself, using the C library procedure `malloc`, and the do-it primitives `peek` and `poke`.
 
 Here is an example program, implementing pairs (aka cons cells):
 ```
@@ -12,25 +12,25 @@ Here is an example program, implementing pairs (aka cons cells):
   pair)
 
 ;;; Pair mutators
-(defproc set-car (pair car) (set* pair car))
-(defproc set-cdr (pair cdr) (set* (+ pair word-size) cdr))
+(defproc set-car (pair car) (poke pair car))
+(defproc set-cdr (pair cdr) (poke (+ pair word-size) cdr))
 
 ;;; Pair selectors
-(defproc car (pair) (ref pair))
-(defproc cdr (pair) (ref (+ pair word-size)))
+(defproc car (pair) (peek pair))
+(defproc cdr (pair) (peek (+ pair word-size)))
 ```
 Pairs have two word-sized fields, so `cons` allocates 2 words (8 bytes on 32-bit systems). `Car` returns the first word and `cdr` returns the second and `set-car` replaces the first and `set-cdr` replaces the second.
 
 Then pairs can be used:
 ```
 (defvar x (cons 1 2))
-(car x) ===> 1
-(cdr x) ===> 2
+(car x)                ; ===> 1
+(cdr x)                ; ===> 2
 (set-car x 42)
 (set-cdr x 1337)
-(car x) ===> 42
-(cdr x) ===> 1337
-(free x) ; free the memory used by the pair
+(car x)                ; ===> 42
+(cdr x)                ; ===> 1337
+(free x)               ; free the memory used by the pair
 ```
 
 Here is a Scheme macro for creating data structures:
@@ -58,12 +58,12 @@ Here is a Scheme macro for creating data structures:
        ,@(map
           (lambda (getter idx)
             `(defproc ,getter (obj)
-               (ref (+ obj (* ,idx ,word-size)))))
+               (peek (+ obj (* ,idx ,word-size)))))
           getters field-indices)
        ,@(map
           (lambda (setter idx)
             `(defproc ,setter (obj1 obj2)
-               (set* (+ obj1 (* ,idx ,word-size)) obj2)))
+               (poke (+ obj1 (* ,idx ,word-size)) obj2)))
           setters field-indices))))
 ```
 This could be used like:
