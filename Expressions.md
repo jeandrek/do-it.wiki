@@ -16,7 +16,9 @@ A self-evaluating expression is a constant. Currently the only self-evaluating e
 * Strings of characters, e.g. `"Hello, world!"`
 
 ## Variable references
-A variable reference is simply a symbol (identifier) that is the name of the variable to be referenced. Note: Variables in do-it only have dynamic extent.
+A variable reference is simply a symbol (identifier) that is the name of the variable to be referenced.
+
+**Note:** Variables in do-it only have dynamic extent.
 
 ## Procedure applications
 A procedure application takes the form `(<operator> <operands>)`. \<operator\> is a symbol that is the name of a procedure. (Like LISP, do-it has separate namespaces for variables and procedures.) The \<operands\> can be any type of expression, and their values are passed as arguments to the procedure.
