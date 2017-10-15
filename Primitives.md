@@ -22,8 +22,8 @@ Do-it provides these built-in procedures (primitives):
 
 ## Pointers
 
-* `(ref ptr)` return the value stored at the address `ptr`.
-* `(set* ptr obj)` set the value stored at the address `ptr` to `obj`.
+* `(peek ptr)` return the value stored at the address `ptr`.
+* `(poke ptr obj)` set the value stored at the address `ptr` to `obj`.
 
 ## Input and output
 
