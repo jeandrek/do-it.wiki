@@ -84,7 +84,7 @@ This is the same as
 e.g.
 
 ```scheme
-(for (defvar i 0) (< i 21) (inc i)
+(for (set i 0) (<= i 20) (set i (+ i 1))
   (printf "%d" i)
   (newline))
 ```
