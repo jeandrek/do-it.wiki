@@ -44,8 +44,8 @@ If \<test\> evaluates to #f or zero, then if \<alternative\> present it is evalu
 ### `(return <expression>)`
 `Return` immediately exits from the procedure or program, returning the result of \<expression\> if it is present.
 
-### `(block <body>)`
-`Block` evaluates all the expressions in \<body\> in a new lexical scope. All variables bound with `var` in the \<body\> are local to the block.
+### ~~`(block <body>)`~~
+(formerly) `Block` evaluates all the expressions in \<body\> in a new lexical scope. All variables bound with `var` in the \<body\> are local to the block.
 
 ### `(defproc <name> (<parameters>) <body>)`
 `Defproc` defines a procedure, like LISP's `defun`. (Like LISP, do-it has seperate namespaces for variables and procedures.) It creates a procedure named \<name\>. When the procedure is called, the \<parameters\> are bound to their respective arguments and the \<body\> is executed as by begin. The parameters and all variables bound by the procedure are local to the procedure.
@@ -67,14 +67,14 @@ Define a macro named \<name\>, written in Scheme. Afterwards, when an expression
 ### `(set <name> <expression>)`
 `Set` is the assignment operator. It replaces the value of the variable \<name\> with the value of \<expression\>.
 
-### `(inc <name>)`
-This is the same as `(set <name> (+ <name> 1))`.
+### ~~`(inc <name>)`~~
+(formerly) This is the same as `(set <name> (+ <name> 1))`.
 
 ### `(for <init> <test> <step> <body>)`
 This is the same as
 
 ```scheme
-(block
+(begin
   <init>
   (while <test>
     <body>
